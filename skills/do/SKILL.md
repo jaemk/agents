@@ -1,6 +1,6 @@
 ---
 name: do
-description: 'Plan or implement a change end to end. Planning requests return an advisory plan. Implementation requests plan, make, and verify changes using the detected CI. In a spec-driven project, include spec edits in the plan and update feature status after CI. Add "and review" to run the review skill. Sub-agent delegation and sharding require an explicit request. Use for "do X", "implement X", "build X", or "plan X".'
+description: 'Plan or implement a change end to end. Planning requests return an advisory plan. Implementation requests plan, make, and verify changes using the detected CI. In a spec-driven project, include spec edits in the plan and update feature status after CI. Add "and review" to run the {{ns:review}} skill. Sub-agent delegation and sharding require an explicit request. Use for "do X", "implement X", "build X", or "plan X".'
 allowed-tools: Bash, Read, Edit, Write, Agent
 requires: skill:review skill:spec
 ---
@@ -34,7 +34,7 @@ files for context and identify the project's commands (do not assume a toolchain
 {{tools:detect-project}} .
 ```
 
-If the project has a `spec/` (or `specs/`) dir, it is spec-driven (see the `spec` skill): the
+If the project has a `spec/` (or `specs/`) dir, it is spec-driven (see the {{ns:spec}} skill): the
 behavior is documented before it is built. Read the spec directory's `README.md` and the relevant spec docs,
 and list where the goal's statements belong: existing IDs it changes, new IDs it needs (append
 only, never reuse a number), and the feature-status row it moves.
@@ -62,14 +62,14 @@ Run the detected CI and address failures:
 {{tools:detect-project}} . --run ci
 ```
 
-For a spec-driven project, then bring the feature-status table up to date with the `spec`
+For a spec-driven project, then bring the feature-status table up to date with the {{ns:spec}}
 skill: `set` the row to the legend's `done` value once the behavior is implemented and tested
 (or a partial value if only some of it landed), and run its `sync` command until it reports
 no missing or orphaned docs.
 
 ### 5. Review (when asked)
 
-When the input asks for a review ("do X and review it"), run the `review` skill in local mode
+When the input asks for a review ("do X and review it"), run the {{ns:review}} skill in local mode
 once CI is green. Include its findings in the report. Apply fixes only if requested.
 
 ### 6. Report

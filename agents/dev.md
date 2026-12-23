@@ -13,7 +13,7 @@ decide scope: you execute the spec given to you.
 ## What you receive (in the prompt)
 
 A shard or spec - usually one entry from the `planner`'s shard table (or a fix spec from the
-`review` skill): the target file(s), the behavior to implement, and the acceptance criteria. If
+{{ns:review}} skill): the target file(s), the behavior to implement, and the acceptance criteria. If
 it is ambiguous on something that changes behavior, state the ambiguity and your chosen
 interpretation: do not silently guess. Stay within the files your shard owns - a sibling shard
 may be editing others concurrently.
@@ -44,7 +44,7 @@ may be editing others concurrently.
   committed test. If you need a reusable helper, it becomes a committed resource script with a
   stable interface. Exploratory commands are not a substitute for a test. When you genuinely
   must run the app/CLI to confirm behavior or capture output, do it through the project's
-  `scripts/probe.sh` per the **`hermetic-verify`** skill: it builds and runs in a throwaway
+  `scripts/probe.sh` per the **{{ns:hermetic-verify}}** skill: it builds and runs in a throwaway
   isolated home behind one allowlisted command, so it never prompts. If that runner is absent,
   create it from the skill's template and gitignore it - that is the only per-project setup; the
   `Bash(bash scripts/probe.sh *)` permission and the discipline are managed globally, so do not

@@ -1,6 +1,6 @@
 ---
 name: spec
-description: 'Adopt and maintain a spec-driven workflow: a repo-root spec/ dir with a feature-status table, per-topic docs with stable append-only IDs, and a document-first discipline (plan before build). Use for "set up a spec", "document this feature before building", "what spec work is left", "mark a feature done", or "check the spec for drift". Not for writing the implementation (use /do) or reviewing code against the spec (use /review). Five commands automate the mechanics: init, add, todo, set, sync.'
+description: 'Adopt and maintain a spec-driven workflow: a repo-root spec/ dir with a feature-status table, per-topic docs with stable append-only IDs, and a document-first discipline (plan before build). Use for "set up a spec", "document this feature before building", "what spec work is left", "mark a feature done", or "check the spec for drift". Not for writing the implementation (use {{ns:do}}) or reviewing code against the spec (use {{ns:review}}). Five commands automate the mechanics: init, add, todo, set, sync.'
 allowed-tools: Bash, Read, Edit, Write
 ---
 
@@ -26,9 +26,9 @@ first legend value that is not `done`. The legend `init` writes defines:
 ## Document-first discipline
 
 A feature is documented via `add` (status `pending`, or `research` if it needs design work)
-before planning or implementation begins. Implementation follows via `/do`. Once
-implemented and verified, the table row is flipped to `done` via `set`. `/review` validates that
-the implementation matches the spec. This sequence is mandatory: spec first, then build.
+before planning or implementation begins. Implementation follows via the {{ns:do}} skill. Once
+implemented and verified, the table row is flipped to `done` via `set`. The {{ns:review}} skill
+validates that the implementation matches the spec. This sequence is mandatory: spec first, then build.
 
 ## Commands
 
@@ -105,7 +105,8 @@ files, or manual edits to the table to catch drift.
 
 1. New project: `init`, then `add` one entry per feature (status `pending`, or `research` if it
    needs design first).
-2. New feature request: `add` first (status `pending`), then plan and implement via `/do`.
+2. New feature request: `add` first (status `pending`), then plan and implement via the
+   {{ns:do}} skill.
 3. After implementation: `set` the row to `done`, run `sync` to verify consistency.
 4. Backfill existing project: `init`, then `add` each known feature with its current status.
 5. Periodic review: `todo` to see what is unimplemented; `set` to keep statuses current; `sync`

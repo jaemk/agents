@@ -1,6 +1,6 @@
 ---
 name: hermetic-verify
-description: 'The standard way to verify behavior in any project: encode the check as a formal hermetic test first, and run any unavoidable live check through one allowlisted runner (scripts/probe.sh) so it never triggers a per-run permission prompt. Use whenever you are about to run an app/CLI/binary to confirm something works, capture real output for docs, or reproduce a scenario by hand - especially when ad-hoc commands (env-var-prefixed runs, unique temp paths, command substitution) are forcing repeated approvals. Not for deciding what to assert (that is the test's job) or for changing app behavior. Language-agnostic. Use for "verify this works", "check the output", "reproduce X", or when probing generates approval prompts.'
+description: 'The standard way to verify behavior in any project: encode the check as a formal hermetic test first, and run any unavoidable live check through one allowlisted runner (scripts/probe.sh) so it never triggers a per-run permission prompt. Use whenever you are about to run an app/CLI/binary to confirm something works, capture real output for docs, or reproduce a scenario by hand - especially when ad-hoc commands (env-var-prefixed runs, unique temp paths, command substitution) are forcing repeated approvals. Not for deciding what to assert (that belongs to the test) or for changing app behavior. Language-agnostic. Use for "verify this works", "check the output", "reproduce X", or when probing generates approval prompts.'
 allowed-tools: Bash, Read, Edit, Write
 ---
 

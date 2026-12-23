@@ -376,6 +376,18 @@ fm_field() {
     ' "$1"
 }
 
+# True when a single-quoted frontmatter value is valid YAML: closed, with any
+# apostrophe inside it doubled. The harness drops the description otherwise.
+fm_quotes_ok() {
+    local v="$1"
+    [[ "$v" == "'"* ]] || return 0
+    v="${v%"${v##*[![:space:]]}"}"
+    [[ ${#v} -ge 2 && "$v" == *"'" ]] || return 1
+    v="${v:1:${#v}-2}"
+    v="${v//"''"/}"
+    [[ "$v" != *"'"* ]]
+}
+
 body_after_fm() {
     awk 'NR==1 && $0=="---"{f=1; next} f && $0=="---"{f=0; b=1; next} b{print}' "$1"
 }
@@ -430,6 +442,7 @@ check_agent() {
     for k in model tools description; do
         if [[ -z "$(fm_field "$file" "$k")" ]]; then problems+=("frontmatter: empty $k"); fi
     done
+    if ! fm_quotes_ok "$(fm_field "$file" description)"; then problems+=("description: unescaped apostrophe or unclosed single quote"); fi
     local mdl; mdl="$(fm_field "$file" model)"
     case "$mdl" in sonnet|opus|haiku|inherit|"") ;; *) warns+=("unusual model '$mdl'") ;; esac
     # A typo'd permissionMode is silently ignored by the harness, which would let a
@@ -451,6 +464,7 @@ check_skill() {
     if [[ -z "$nm" ]]; then problems+=("empty name"); fi
     if [[ -n "$nm" && "$nm" != "$name" ]]; then problems+=("name '$nm' != dir '$name'"); fi
     if [[ -z "$(fm_field "$sf" description)" ]]; then problems+=("empty description"); fi
+    if ! fm_quotes_ok "$(fm_field "$sf" description)"; then problems+=("description: unescaped apostrophe or unclosed single quote"); fi
     check_resources_dir "$dir/resources" problems
     # SKILL.md resource references must exist (in this skill or in shared resources/)
     local ref

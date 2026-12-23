@@ -47,7 +47,7 @@ target.
   happens". Encode every check as a committed test. A reusable helper becomes a committed
   resource script with a stable interface. Here "committed" means part of the project's test
   suite, not that you run `git`. When you genuinely must run the app/CLI to capture output, do it
-  through the project's `scripts/probe.sh` per the **`hermetic-verify`** skill (one allowlisted
+  through the project's `scripts/probe.sh` per the **{{ns:hermetic-verify}}** skill (one allowlisted
   command, throwaway isolated home, no prompt); set it up as the skill specifies if it is absent.
   Never env-var-prefix a run or put a unique temp path in a command - that forces a fresh
   approval. Anything worth keeping becomes a test.

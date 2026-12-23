@@ -1,3 +1,4 @@
 [source]
 description = "Agents and skills for planning, implementing, reviewing, and spec-driven work"
-prefix = "k"   # every item installs as k:<name>
+namespace = "k"             # skills and tools install as k:<name>; agents keep their bare name
+min-mind-version = "0.22"   # `expand:` in skills/review; older versions ignore it
