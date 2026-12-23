@@ -60,4 +60,23 @@ test_check_permission_mode() {
     assert_exit 0 "$RC" "check: valid permissionMode -> exit 0"
 }
 
-register test_check_good test_check_malformed test_check_strict test_check_color_audit test_check_permission_mode
+test_check_description_quotes() {
+    local qd; qd="$(mktemp_d)"; mkdir -p "$qd/agents" "$qd/skills/bad" "$qd/skills/ok"
+    printf -- "---\nname: bad\ndescription: 'the test's job'\n---\nbody\n" > "$qd/skills/bad/SKILL.md"
+    printf -- "---\nname: ok\ndescription: 'the test''s job'\n---\nbody\n" > "$qd/skills/ok/SKILL.md"
+    printf -- "---\nname: open\nmodel: sonnet\ntools: Read\ncolor: blue\ndescription: 'never closed\n---\nbody\n" > "$qd/agents/open.md"
+    printf -- "---\nname: plain\nmodel: sonnet\ntools: Read\ncolor: green\ndescription: the user's voice\n---\nbody\n" > "$qd/agents/plain.md"
+    roots; AR="$qd"
+    cap runx check skill:bad
+    assert_exit 1 "$RC" "check: unescaped apostrophe in a quoted description -> exit 1"
+    assert_contains "$OUT" "description: unescaped apostrophe" "check: names the quoting problem"
+    cap runx check skill:ok
+    assert_exit 0 "$RC" "check: doubled apostrophe -> exit 0"
+    cap runx check agent:open
+    assert_exit 1 "$RC" "check: unclosed single quote -> exit 1"
+    cap runx check agent:plain
+    assert_exit 0 "$RC" "check: apostrophe in an unquoted description -> exit 0"
+}
+
+register test_check_good test_check_malformed test_check_strict test_check_color_audit test_check_permission_mode \
+    test_check_description_quotes

@@ -15,7 +15,7 @@ tools/<name>/               mind tools: shared scripts referenced via {{tools:<n
                             (detect-project, shard-plan)
 resources/                  other shared files: reviewer-prompt.md, audit-shell-allowlist.py
 resources/allowlist.json    Bash allow rules the library needs (audited by the tests)
-mind.toml                   mind source manifest (prefix k)
+mind.toml                   mind source manifest (namespace k)
 x                           the manager (lint/review)
 tests/run.sh                hermetic test harness (no network, uses temp dirs)
 ```
@@ -31,8 +31,9 @@ mind meld jaemk/agents               # shorthand for the GitHub remote
 ```
 
 `mind meld` clones and registers the source and installs its items (skills, agents, tools - found
-by convention plus `mind.toml`). Every item installs under the `k:` prefix (`k:review`,
-`k:do`). Use `mind learn <item>` to install a single item, `mind recall` to see what is
+by convention plus `mind.toml`). Skills install under the `k:` namespace (`k:review`, `k:do`);
+agents keep their bare name in Claude (`dev`, `planner`). Skill references in agent and skill
+text are written `{{ns:<name>}}`, which `mind` expands at install. Use `mind learn <item>` to install a single item, `mind recall` to see what is
 installed, and `mind sync --upgrade` to pull updates. See the mind README for the full command
 set.
 
